@@ -1,0 +1,53 @@
+# ── Node.js / host ─────────────────────────────────────────────
+node_modules/
+host/dist/
+host/build/
+npm-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ── Test and coverage output ───────────────────────────────────
+coverage/
+.nyc_output/
+*.lcov
+
+# ── Android / Gradle ───────────────────────────────────────────
+android/.gradle/
+android/build/
+android/app/build/
+android/app/release/
+android/captures/
+android/.kotlin/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# local.properties holds the SDK path and is machine-specific
+android/local.properties
+
+# ── Android Studio / IntelliJ ──────────────────────────────────
+.idea/
+*.iml
+*.ipr
+*.iws
+.DS_Store
+
+# ── Environment and secrets ────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ── Logs ───────────────────────────────────────────────────────
+logs/
+*.log
+
+# ── Editors ────────────────────────────────────────────────────
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
