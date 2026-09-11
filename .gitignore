@@ -2,6 +2,10 @@
 node_modules/
 host/dist/
 host/build/
+shared/protocol/dist/
+
+# TypeScript incremental build state
+*.tsbuildinfo
 npm-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
