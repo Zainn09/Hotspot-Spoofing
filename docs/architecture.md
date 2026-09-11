@@ -162,6 +162,9 @@ stop MediaProjection → stop video track → close peer connection → notify s
               stop_stream ────────┼──────── socket closed
                     ▼             │              ▼
                  STOPPED          │        DISCONNECTED
+                    │             │
+                    │ renegotiate │
+                    └────► PAIRING
                                   │
                             (any state)
                                   │ token expired / fatal error
@@ -170,6 +173,20 @@ stop MediaProjection → stop video track → close peer connection → notify s
 ```
 
 Illegal transitions are rejected, not coerced. A `start_stream` arriving in `WAITING` is an error, not a state change.
+
+**Legal transitions:**
+
+| From | To |
+| --- | --- |
+| `WAITING` | `CONNECTED`, `DISCONNECTED` |
+| `CONNECTED` | `PAIRING`, `DISCONNECTED` |
+| `PAIRING` | `READY`, `DISCONNECTED` |
+| `READY` | `STREAMING`, `DISCONNECTED` |
+| `STREAMING` | `STOPPED`, `DISCONNECTED` |
+| `STOPPED` | `PAIRING`, `DISCONNECTED` |
+| `DISCONNECTED` | — (terminal) |
+
+`STOPPED → PAIRING` exists so a user can stop and start again without re-entering the host address. `DISCONNECTED` is the only terminal state.
 
 **Session shape:**
 
