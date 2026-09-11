@@ -20,18 +20,19 @@ The phone captures its own screen with Android's official `MediaProjection` API 
 
 ## ⚠️ Project status — read this first
 
-**This repository currently contains the project plan, not the finished application.**
+**The host is built and tested. The Android app is not written yet, so end-to-end mirroring does not work yet.**
 
 | Component | State |
 | --- | --- |
 | Planning documents | ✅ Written — [PLANNING.md](PLANNING.md), [TASKS.md](TASKS.md), [FEATURES.md](FEATURES.md) |
 | Design documents | ✅ Written — [docs/architecture.md](docs/architecture.md), [docs/protocol.md](docs/protocol.md), [docs/setup.md](docs/setup.md), [docs/troubleshooting.md](docs/troubleshooting.md), [docs/decisions.md](docs/decisions.md) |
-| Node.js host (`host/`) | ⬜ Not yet implemented |
-| Web dashboard (`host/web/`) | ⬜ Not yet implemented |
-| Android app (`android/`) | ⬜ Not yet implemented |
-| End-to-end mirroring | ⬜ Not yet demonstrated |
+| Signaling protocol (`shared/protocol/`) | ✅ Implemented and unit-tested |
+| Node.js host (`host/`) | ✅ Implemented — builds, runs, 111 tests passing |
+| Web dashboard (`host/web/`) | ⚠️ Served and wired, **not yet verified in a browser** |
+| Android app (`android/`) | ⬜ Not yet written |
+| End-to-end mirroring | ⬜ Not demonstrated — needs the Android app |
 
-The commands in the [Installation](#installation) and [Running](#running-the-host) sections below describe the interface the implementation is being built to. They will work once the corresponding phase in [TASKS.md](TASKS.md) is marked `PASS`. Until then, treat this README as the specification of intended behaviour, and [TASKS.md](TASKS.md) as the honest record of what has actually been verified.
+The host side can be installed, built, run and tested today. What it will do is wait for an Android device that does not exist yet. [TASKS.md](TASKS.md) is the accurate record of what has actually been verified, phase by phase — anything not marked `PASS` there has not been observed working, including every dashboard behaviour, which needs a real browser to confirm.
 
 Two environment facts worth stating up front, both verified on 2026-09-11:
 
@@ -183,12 +184,15 @@ git clone https://github.com/Zainn09/Hotspot-Spoofing.git screen-mirror
 cd screen-mirror
 ```
 
-### 2. Install host dependencies
+### 2. Install dependencies
+
+The repository is an npm workspace: `shared/protocol` (the signaling protocol) and `host` (the server). Install once from the **repository root** — not from inside `host/`:
 
 ```bash
-cd host
 npm install
 ```
+
+That links `@screen-mirror/protocol` into `host/node_modules` and installs both workspaces' dependencies.
 
 ### 3. Verify the toolchain
 
@@ -216,17 +220,19 @@ The WebRTC library is `io.getstream:stream-webrtc-android`. **Do not** substitut
 ### Development
 
 ```bash
-cd host
 npm run dev
 ```
 
 ### Production
 
 ```bash
-cd host
 npm run build
 npm start
 ```
+
+`npm run build` compiles `shared/protocol` first and then the host, because the host imports the protocol's declarations.
+
+> Running from inside `host/` also works once dependencies are installed (`npm run dev --workspace screen-mirror-host` from the root, or `cd host && npm run dev`), but the root scripts are the supported path.
 
 ### What you should see
 
@@ -574,22 +580,31 @@ The QR payload shape is fixed now so Stage 1 does not break the protocol:
 
 ```text
 screen-mirror/
-├── host/            Node.js + TypeScript signaling host and web dashboard
-├── android/         Kotlin app: capture, WebRTC, signaling client
-├── shared/protocol/ Message schemas — single source of truth for both sides
-├── docs/            Architecture, protocol, setup, troubleshooting, decisions
-└── scripts/         Repo checks (documentation link checker)
+├── host/
+│   ├── src/
+│   │   ├── server/      Express app, /health, /api/state, startup, shutdown
+│   │   ├── signaling/   WebSocket server, validation, relay, heartbeat
+│   │   ├── sessions/    Session state machine, tokens, expiry
+│   │   ├── network/     NetworkProvider + LAN address detection
+│   │   └── utils/       Logger with secret scrubbing, CSPRNG ids
+│   ├── web/             Dashboard: index.html, app.js, styles.css (no build step)
+│   └── test/            Vitest unit and integration tests
+├── shared/protocol/  Message schemas — single source of truth
+├── android/          Kotlin app (not yet written)
+├── docs/             Architecture, protocol, setup, troubleshooting, decisions
+└── scripts/          Repo checks (documentation link checker)
 ```
 
 ### Commands
 
 ```bash
-cd host
-npm install        # install dependencies
-npm run dev        # run with reload
-npm run build      # compile TypeScript
-npm start          # run the compiled build
-npm test           # run the unit tests
+# from the repository root
+npm install        # install both workspaces
+npm run dev        # run the host with reload
+npm run build      # compile protocol, then host
+npm start          # run the compiled host
+npm test           # run the host test suite
+npm run typecheck  # type-check both workspaces
 ```
 
 ```bash
