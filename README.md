@@ -454,7 +454,7 @@ From another device on the LAN, opening `http://192.168.1.100:3000` in a browser
 ### Notes
 
 - Set the network profile to **Private** (*Settings → Network & Internet → Wi-Fi → your network*). On a **Public** profile Windows applies a stricter inbound policy.
-- Only **TCP 3000** is needed. WebRTC media uses ephemeral UDP ports negotiated at runtime; if video fails while signaling succeeds, see [troubleshooting](docs/troubleshooting.md#webrtc-connects-but-no-video).
+- Only **TCP 3000** is needed. WebRTC media uses ephemeral UDP ports negotiated at runtime; if video fails while signaling succeeds, see [troubleshooting](docs/troubleshooting.md#4-webrtc-connects-but-no-video).
 - If your PC has a third-party antivirus firewall, it has its own separate rule set.
 
 ---
