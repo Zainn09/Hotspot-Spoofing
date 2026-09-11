@@ -1,0 +1,23 @@
+{
+  "name": "screen-mirror",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mirror an Android screen into a browser over WebRTC, with a Node.js signaling host.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "shared/protocol",
+    "host"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace @screen-mirror/protocol && npm run build --workspace screen-mirror-host",
+    "dev": "npm run dev --workspace screen-mirror-host",
+    "start": "npm run start --workspace screen-mirror-host",
+    "test": "npm run test --workspace screen-mirror-host",
+    "typecheck": "npm run build --workspace @screen-mirror/protocol && npm run typecheck --workspace screen-mirror-host",
+    "check:docs": "python3 scripts/check-doc-links.py"
+  },
+  "license": "UNLICENSED"
+}

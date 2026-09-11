@@ -1,0 +1,33 @@
+{
+  "name": "screen-mirror-host",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Signaling and session host for Screen Mirror.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc --build",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --build"
+  },
+  "dependencies": {
+    "@screen-mirror/protocol": "*",
+    "express": "^5.2.1",
+    "ws": "^8.21.3",
+    "zod": "^4.6.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.2",
+    "@types/ws": "^8.18.1",
+    "tsx": "^4.23.13",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.0"
+  }
+}
