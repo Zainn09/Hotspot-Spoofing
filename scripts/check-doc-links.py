@@ -1,7 +1,21 @@
 import re, pathlib, sys, unicodedata
 
 root = pathlib.Path(".").resolve()
-md_files = sorted(p for p in root.rglob("*.md") if ".git" not in p.parts)
+
+# Generated and third-party trees are not project documentation. Scanning them
+# reports their broken relative links as ours.
+SKIP_DIRS = {
+    ".git",
+    "node_modules",
+    "dist",
+    "build",
+    "coverage",
+    ".gradle",
+}
+
+md_files = sorted(
+    p for p in root.rglob("*.md") if not (SKIP_DIRS & set(p.relative_to(root).parts))
+)
 
 def slug(text):
     text = text.strip().lower()
