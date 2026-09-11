@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Screen Mirror</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Screen Mirror</h1>
+      <span id="connection-pill" class="pill pill--idle">Host: connecting…</span>
+    </header>
+
+    <main class="layout">
+      <!-- ── Left: status and controls ─────────────────────────── -->
+      <section class="panel" aria-live="polite">
+        <!-- State 1: no device -->
+        <div id="state-waiting" class="state">
+          <h2>Status</h2>
+          <p class="status-line"><span class="dot dot--idle"></span> Waiting for Android device</p>
+          <p class="hint">
+            Connect your Android phone to the same local network and connect it to this host.
+          </p>
+        </div>
+
+        <!-- State 2: device connected, not streaming -->
+        <div id="state-connected" class="state" hidden>
+          <h2>Android Device</h2>
+          <p class="status-line"><span class="dot dot--ready"></span> Connected</p>
+          <dl class="facts">
+            <dt>Device</dt>
+            <dd id="fact-device">—</dd>
+            <dt>Session</dt>
+            <dd id="fact-session">—</dd>
+            <dt>State</dt>
+            <dd id="fact-state">—</dd>
+          </dl>
+          <button id="btn-start" class="btn btn--primary" type="button">Start Mirroring</button>
+          <p class="hint">Your phone will ask for permission to capture its screen.</p>
+        </div>
+
+        <!-- State 3: streaming -->
+        <div id="state-streaming" class="state" hidden>
+          <h2>Streaming</h2>
+          <p class="status-line"><span class="dot dot--live"></span> LIVE</p>
+          <button id="btn-stop" class="btn btn--danger" type="button">Stop</button>
+        </div>
+
+        <!-- Connection lost banner -->
+        <div id="banner-lost" class="banner banner--error" hidden>
+          Connection to the host was lost. Reconnecting…
+        </div>
+        <div id="banner-message" class="banner" hidden></div>
+
+        <!-- Metrics: only ever populated from getStats() -->
+        <div class="metrics">
+          <h3>Metrics</h3>
+          <dl class="facts">
+            <dt>FPS</dt>
+            <dd id="metric-fps" class="unavailable">unavailable</dd>
+            <dt>Resolution</dt>
+            <dd id="metric-resolution" class="unavailable">unavailable</dd>
+            <dt>Bitrate</dt>
+            <dd id="metric-bitrate" class="unavailable">unavailable</dd>
+            <dt>Latency</dt>
+            <dd id="metric-latency" class="unavailable">unavailable</dd>
+          </dl>
+          <p class="hint">
+            Every value is read from <code>RTCPeerConnection.getStats()</code>. A field that has not
+            been measured says <em>unavailable</em> rather than guessing.
+          </p>
+        </div>
+      </section>
+
+      <!-- ── Right: the video ──────────────────────────────────── -->
+      <section class="viewer">
+        <div class="stage">
+          <video id="video" autoplay playsinline muted></video>
+          <div id="stage-empty" class="stage-empty">
+            <p>No stream yet</p>
+          </div>
+        </div>
+        <div class="viewer-bar">
+          <span id="codec-info" class="mono">codec: —</span>
+          <span id="ice-info" class="mono">ice: —</span>
+          <button id="btn-fullscreen" class="btn btn--ghost" type="button">Fullscreen</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ── Diagnostics ─────────────────────────────────────────── -->
+    <section class="panel diagnostics">
+      <h3>Diagnostics</h3>
+      <dl class="facts facts--wide">
+        <dt>Host socket</dt>
+        <dd id="diag-socket">—</dd>
+        <dt>Session state</dt>
+        <dd id="diag-state">—</dd>
+        <dt>Peer connection</dt>
+        <dd id="diag-peer">—</dd>
+        <dt>ICE connection</dt>
+        <dd id="diag-ice">—</dd>
+        <dt>Candidates</dt>
+        <dd id="diag-candidates">—</dd>
+      </dl>
+      <details>
+        <summary>Event log</summary>
+        <pre id="diag-log" class="log"></pre>
+      </details>
+    </section>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
