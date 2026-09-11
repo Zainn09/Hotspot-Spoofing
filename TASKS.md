@@ -28,6 +28,7 @@
 | P0-05 | Write `docs/setup.md` with prerequisites and exact commands | P0-01 | Document exists and matches reality | Read `docs/setup.md` | ✅ PASS |
 | P0-06 | Record dependency decisions in `docs/decisions.md` | P0-01 | ADRs exist for framework + WebRTC library | Read `docs/decisions.md` | ✅ PASS |
 | P0-07 | Confirm current maintained Android WebRTC library | — | A non-`google-webrtc` choice is documented with a fallback | `docs/decisions.md` ADR-002 | ✅ PASS |
+| P0-08 | Every internal doc link and anchor resolves | P0-05, P0-06 | Checker reports 0 problems | `python3 scripts/check-doc-links.py` | ✅ PASS — 82 links, 0 problems |
 
 ---
 
