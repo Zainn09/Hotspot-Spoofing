@@ -302,7 +302,13 @@ const PRE_REGISTRATION_TYPES: ReadonlySet<MessageType> = new Set<MessageType>([
   'pong',
 ]);
 
-/** Message types that must carry a sessionId. */
+/**
+ * Message types that must carry a sessionId.
+ *
+ * `connection_state` is deliberately absent: the host sends it with no
+ * sessionId to mean "there is no active session", and inventing a placeholder
+ * id would put a fake identifier on the wire.
+ */
 const SESSION_SCOPED_TYPES: ReadonlySet<MessageType> = new Set<MessageType>([
   'session_accept',
   'session_accepted',
@@ -311,7 +317,6 @@ const SESSION_SCOPED_TYPES: ReadonlySet<MessageType> = new Set<MessageType>([
   'ice_candidate',
   'start_stream',
   'stop_stream',
-  'connection_state',
 ]);
 
 export function requiresRegistration(type: MessageType): boolean {

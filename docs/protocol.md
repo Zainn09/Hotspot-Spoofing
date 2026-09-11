@@ -43,7 +43,7 @@ Every message carries these fields. Everything else is type-specific.
 | `version` | Yes | Schema version. Currently `1`. |
 | `protocol` | Yes | Literal `"screen-mirror"`. Rejects anything else on the socket. |
 | `type` | Yes | Message type. See §4. |
-| `sessionId` | After registration | Omit only on `register`, `ping`, `pong`, `error`. |
+| `sessionId` | After registration | Omit on `register`, `ping`, `pong`, `error`, and on `connection_state` when there is no active session. |
 | `id` | No | Client-generated message id, for correlating errors. |
 
 **`version` and `protocol` exist now, not later.** They are what lets QR pairing (roadmap stage 1) arrive without a breaking change.
@@ -255,6 +255,8 @@ Teardown order on receipt: `MediaProjection → video track → peer connection 
 ```
 
 `state` is a session state: `WAITING | CONNECTED | PAIRING | READY | STREAMING | DISCONNECTED | STOPPED`.
+
+`sessionId` may be absent, which means *no active session*. The host sends it that way when the last device disconnects, rather than inventing a placeholder id.
 `peerState` and `iceState` are the raw `RTCPeerConnection` values — reported as they are, never smoothed or invented.
 
 `media` is present only when measured. Absent means unknown; the UI must render *unavailable*, not a guess.
