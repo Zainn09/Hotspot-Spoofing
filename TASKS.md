@@ -25,9 +25,9 @@
 | P0-02 | Detect JDK, Gradle, Android SDK | — | Presence/absence recorded | `java -version`, `gradle -v`, `echo $ANDROID_HOME` | ✅ PASS — all absent in sandbox |
 | P0-03 | Check for a connected device or emulator | P0-02 | Recorded | `adb devices` | ✅ PASS — `adb` not present, no device |
 | P0-04 | Confirm Windows network inspection is out of scope here | — | Recorded that sandbox is Linux | `uname -s` | ✅ PASS — not a Windows host |
-| P0-05 | Write `docs/setup.md` with prerequisites and exact commands | P0-01 | Document exists and matches reality | Read `docs/setup.md` | ⬜ NOT TESTED |
-| P0-06 | Record dependency decisions in `docs/decisions.md` | P0-01 | ADRs exist for framework + WebRTC library | Read `docs/decisions.md` | ⬜ NOT TESTED |
-| P0-07 | Confirm current maintained Android WebRTC library | — | A non-`google-webrtc` choice is documented with a fallback | `docs/decisions.md` ADR-002 | ⬜ NOT TESTED |
+| P0-05 | Write `docs/setup.md` with prerequisites and exact commands | P0-01 | Document exists and matches reality | Read `docs/setup.md` | ✅ PASS |
+| P0-06 | Record dependency decisions in `docs/decisions.md` | P0-01 | ADRs exist for framework + WebRTC library | Read `docs/decisions.md` | ✅ PASS |
+| P0-07 | Confirm current maintained Android WebRTC library | — | A non-`google-webrtc` choice is documented with a fallback | `docs/decisions.md` ADR-002 | ✅ PASS |
 
 ---
 
