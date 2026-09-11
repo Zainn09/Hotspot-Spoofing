@@ -577,7 +577,8 @@ screen-mirror/
 ├── host/            Node.js + TypeScript signaling host and web dashboard
 ├── android/         Kotlin app: capture, WebRTC, signaling client
 ├── shared/protocol/ Message schemas — single source of truth for both sides
-└── docs/            Architecture, protocol, setup, troubleshooting, decisions
+├── docs/            Architecture, protocol, setup, troubleshooting, decisions
+└── scripts/         Repo checks (documentation link checker)
 ```
 
 ### Commands
@@ -596,6 +597,16 @@ cd android
 ./gradlew assembleDebug      # Windows: gradlew.bat assembleDebug
 ./gradlew test               # unit tests
 ```
+
+### Documentation check
+
+The docs cross-reference each other heavily, so broken links are a real defect:
+
+```bash
+python3 scripts/check-doc-links.py
+```
+
+It resolves every internal link and heading anchor across the markdown files and exits non-zero on a miss.
 
 ### Tests
 
